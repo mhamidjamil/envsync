@@ -31,7 +31,14 @@ DEFAULT_SECRET_PATTERNS: tuple[str, ...] = (
     "arduino_secrets.h",
     "secrets.h",
     "firebase.json",
+    "google-services.json",
     "service-account.json",
+    "local.properties",
+    "keystore.properties",
+    "key.properties",
+    "*.jks",
+    "*.keystore",
+    "*.p12",
 )
 
 #: Glob patterns that, when matched, EXCLUDE a file even if it looked like a

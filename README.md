@@ -35,7 +35,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install envsyncer
 ## What it does
 
 - Detects the current git repo (SSH or HTTPS remotes) and identifies it as `owner/repository`.
-- Recursively finds secret files (`.env`, `.env.*`, `arduino_secrets.h`, `secrets.h`, `firebase.json`, `service-account.json`, …) while skipping `node_modules/`, `.git/`, nested repositories and worktrees, etc. Sample/template files (`*.example`, `*.sample`, `*.template`) are ignored by default. Respects a `.envsyncignore` file.
+- Recursively finds secret files (`.env`, `.env.*`, `arduino_secrets.h`, `secrets.h`, `firebase.json`, `google-services.json`, `service-account.json`, `local.properties`, `keystore.properties`, `key.properties`, `*.jks`, `*.keystore`, `*.p12`, …) while skipping `node_modules/`, `.git/`, nested repositories and worktrees, etc. Sample/template files (`*.example`, `*.sample`, `*.template`) are ignored by default. Respects a `.envsyncignore` file.
 - **Anything already stored in the vault keeps syncing** even if no pattern matches it, so a file cannot silently turn into "remote only" and be overwritten by a stale copy when the pattern list changes or differs between machines.
 - Stores them in a **private** GitHub repo (default `my-env`) under
   `owner/repository/<profile>/<original relative path>` — **folder structure is preserved**,
